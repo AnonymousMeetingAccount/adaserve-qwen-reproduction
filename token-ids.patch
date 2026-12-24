@@ -1,0 +1,13 @@
+--- a/src/runtime/request_manager.cc
++++ b/src/runtime/request_manager.cc
+@@ -3999,6 +3999,10 @@
+             << q.prompt_len << " " << q.decode_length() << " "
+             << t.llm_decoding_steps << " " << q.attained << " "
+             << (!q.tokens.empty() && is_eos_token(q.tokens.back()));
++      audit << "\nADA_IDS " << entry.first;
++      for (auto token : q.tokens) {
++        audit << " " << token;
++      }
+     }
+     str += audit.str();
+     write_to_output_file("", str);

@@ -1,0 +1,4 @@
+rps,repeat,n,prompt_length_mismatches,prompt_hash_mismatches,max_abs_enqueue_difference_ms,native_overrun_tokens,output_hash_mismatches,generated_length_mismatches,identical,suffix_beyond_cap,different_same_length,different_length,capped_mismatch_n,common_attainment_delta_pp,common_goodput_delta,capped_attainment_delta_pp,capped_goodput_delta
+2.4,1,900,0,0,2115.237812000032,676,680,518,220,129,349,202,551,-79.55555555555556,-400.7756893127557,-79.55555555555556,-401.21211564200803
+4.2,1,1500,0,0,3459.35893799998,990,1164,872,336,193,600,371,971,-79.13333333333333,-690.8027354238935,-79.13333333333333,-691.2661073322303
+3.4,1,1200,0,0,2909.389239999996,901,918,716,282,142,498,278,776,-78.75,-537.1263178444207,-78.75,-537.7174532460857

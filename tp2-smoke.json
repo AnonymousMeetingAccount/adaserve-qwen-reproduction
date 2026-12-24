@@ -1,0 +1,47 @@
+{
+  "scope": "Native only, TP2 target and TP1 draft. First 32 requests at nominal 2.4 RPS. Functional check only.",
+  "fsize": 65000,
+  "latency_table": "unchanged",
+  "trace_prefix_sha256": "f0ab69f675ae9feda04361f436df33d1ae42f18503349cf28acfaf143c5e520c",
+  "registered": 32,
+  "completed": 32,
+  "slo_attainment_by_scale": {
+    "-150.0": {
+      "pct": 100.0,
+      "met": 4,
+      "completed": 4,
+      "tokens": 953,
+      "goodput": 18.32805307188747
+    },
+    "-50.0": {
+      "pct": 16.67,
+      "met": 1,
+      "completed": 6,
+      "tokens": 256,
+      "goodput": 4.9233804684188796
+    },
+    "1.2": {
+      "pct": 0.0,
+      "met": 0,
+      "completed": 22,
+      "tokens": 0,
+      "goodput": 0.0
+    }
+  },
+  "observed_elapsed_s": 51.996794,
+  "goodput": 23.25,
+  "slo_attainment": 15.62,
+  "total_tokens": 6227,
+  "verified_request_steps": 1605.0,
+  "mean_generated_tokens_per_step": 3.88,
+  "overrun_requests": 15,
+  "ssm_steps": 1072.0,
+  "unrounded_checks": {
+    "slo_attainment": 15.625,
+    "total_time_ms": 51996.794,
+    "throughput_tokens_per_sec": 119.7573835032983,
+    "throughput_requests_per_sec": 0.6154225585523599,
+    "goodput": 23.25143354030635,
+    "mean_generated_tokens_per_step": 3.8797507788161996
+  }
+}

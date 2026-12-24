@@ -1,0 +1,53 @@
+--- a/include/flexflow/request_manager.h
++++ b/include/flexflow/request_manager.h
+@@ -130,6 +130,8 @@
+   int llm_cache_size = 0;
+   double slo_ratio = 1.0;
+   double decode_latency_ms = 0.0;
++  // Reproduction audit only, never read by scheduling or decoding.
++  long long audit_enqueue_us = 0, audit_first_us = 0;
+   int ssm_prefill_len = 0;
+   int llm_prefill_len = 0;
+   int prompt_len = 0;
+--- a/src/runtime/request_manager.cc
++++ b/src/runtime/request_manager.cc
+@@ -697,6 +697,7 @@
+   new_profile_info.timestamp = Realm::Clock::current_time_in_microseconds();
+   new_profile_info.request_guid = request.guid;
+   new_profile_info.request_step_idx = -2;
++  request.audit_enqueue_us = new_profile_info.timestamp;
+   new_profiling_info.push_back(new_profile_info);
+ 
+   {
+@@ -2547,6 +2548,7 @@
+           request.first_token_offset_in_batch + request.num_tokens_in_batch - 1;
+       request.tokens.push_back(
+           llm_verify_result.token_ids[index_last_token_in_batch]);
++      request.audit_first_us = Realm::Clock::current_time_in_microseconds();
+ 
+       if (is_eos_token(request.tokens.back())) {
+         request_update_attainment(request_index, true);
+@@ -3982,6 +3984,23 @@
+       str += eval_overhead_breakdown_str;
+     }
+ 
++    // Audit records are formatted only after the official timer stopped.
++    std::ostringstream audit;
++    audit << "\nADA_CLOCK " << profiling.server_start_time << " "
++          << profiling.server_end_time;
++    for (auto const &entry : profiling_requests) {
++      auto const &q = all_requests.at(entry.first);
++      auto const &t = entry.second;
++      audit << "\nADA_REQ " << entry.first << " " << std::setprecision(17)
++            << q.slo_ratio << " " << (q.status == Request::COMPLETED) << " "
++            << q.audit_enqueue_us << " " << t.start_time << " "
++            << q.audit_first_us << " " << t.start_decoding_time << " "
++            << t.finish_time << " " << q.decode_latency_ms << " "
++            << q.prompt_len << " " << q.decode_length() << " "
++            << t.llm_decoding_steps << " " << q.attained << " "
++            << (!q.tokens.empty() && is_eos_token(q.tokens.back()));
++    }
++    str += audit.str();
+     write_to_output_file("", str);
+     background_server_status = TERMINATED;
+     request_queue_cv.notify_all();
